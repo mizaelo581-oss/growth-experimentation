@@ -15,6 +15,7 @@ import { Route as ExperimentosRouteImport } from './routes/experimentos'
 import { Route as HipotesesRouteImport } from './routes/hipoteses'
 import { Route as MetodoRouteImport } from './routes/metodo'
 import { Route as ExperimentosIndexRouteImport } from './routes/experimentos.index'
+import { Route as ExperimentosIdRouteImport } from './routes/experimentos.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const ExperimentosIndexRoute = ExperimentosIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ExperimentosRoute,
 } as any)
+const ExperimentosIdRoute = ExperimentosIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ExperimentosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/experimentos': typeof ExperimentosRouteWithChildren
   '/hipoteses': typeof HipotesesRoute
   '/metodo': typeof MetodoRoute
+  '/experimentos/$id': typeof ExperimentosIdRoute
   '/experimentos/': typeof ExperimentosIndexRoute
 }
 export interface FileRoutesByTo {
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/aprendizados': typeof AprendizadosRoute
   '/hipoteses': typeof HipotesesRoute
   '/metodo': typeof MetodoRoute
+  '/experimentos/$id': typeof ExperimentosIdRoute
   '/experimentos': typeof ExperimentosIndexRoute
 }
 export interface FileRoutesById {
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/experimentos': typeof ExperimentosRouteWithChildren
   '/hipoteses': typeof HipotesesRoute
   '/metodo': typeof MetodoRoute
+  '/experimentos/$id': typeof ExperimentosIdRoute
   '/experimentos/': typeof ExperimentosIndexRoute
 }
 export interface FileRouteTypes {
@@ -79,9 +88,16 @@ export interface FileRouteTypes {
     | '/experimentos'
     | '/hipoteses'
     | '/metodo'
+    | '/experimentos/$id'
     | '/experimentos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aprendizados' | '/hipoteses' | '/metodo' | '/experimentos'
+  to:
+    | '/'
+    | '/aprendizados'
+    | '/hipoteses'
+    | '/metodo'
+    | '/experimentos/$id'
+    | '/experimentos'
   id:
     | '__root__'
     | '/'
@@ -89,6 +105,7 @@ export interface FileRouteTypes {
     | '/experimentos'
     | '/hipoteses'
     | '/metodo'
+    | '/experimentos/$id'
     | '/experimentos/'
   fileRoutesById: FileRoutesById
 }
@@ -144,14 +161,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperimentosIndexRouteImport
       parentRoute: typeof ExperimentosRoute
     }
+    '/experimentos/$id': {
+      id: '/experimentos/$id'
+      path: '/$id'
+      fullPath: '/experimentos/$id'
+      preLoaderRoute: typeof ExperimentosIdRouteImport
+      parentRoute: typeof ExperimentosRoute
+    }
   }
 }
 
 interface ExperimentosRouteChildren {
+  ExperimentosIdRoute: typeof ExperimentosIdRoute
   ExperimentosIndexRoute: typeof ExperimentosIndexRoute
 }
 
 const ExperimentosRouteChildren: ExperimentosRouteChildren = {
+  ExperimentosIdRoute: ExperimentosIdRoute,
   ExperimentosIndexRoute: ExperimentosIndexRoute,
 }
 
