@@ -10,11 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AprendizadosRouteImport } from './routes/aprendizados'
+import { Route as ExperimentosRouteImport } from './routes/experimentos'
 import { Route as HipotesesRouteImport } from './routes/hipoteses'
+import { Route as MetodoRouteImport } from './routes/metodo'
+import { Route as ExperimentosIndexRouteImport } from './routes/experimentos.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AprendizadosRoute = AprendizadosRouteImport.update({
+  id: '/aprendizados',
+  path: '/aprendizados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperimentosRoute = ExperimentosRouteImport.update({
+  id: '/experimentos',
+  path: '/experimentos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HipotesesRoute = HipotesesRouteImport.update({
@@ -22,31 +36,68 @@ const HipotesesRoute = HipotesesRouteImport.update({
   path: '/hipoteses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MetodoRoute = MetodoRouteImport.update({
+  id: '/metodo',
+  path: '/metodo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperimentosIndexRoute = ExperimentosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ExperimentosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aprendizados': typeof AprendizadosRoute
+  '/experimentos': typeof ExperimentosRouteWithChildren
   '/hipoteses': typeof HipotesesRoute
+  '/metodo': typeof MetodoRoute
+  '/experimentos/': typeof ExperimentosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aprendizados': typeof AprendizadosRoute
   '/hipoteses': typeof HipotesesRoute
+  '/metodo': typeof MetodoRoute
+  '/experimentos': typeof ExperimentosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aprendizados': typeof AprendizadosRoute
+  '/experimentos': typeof ExperimentosRouteWithChildren
   '/hipoteses': typeof HipotesesRoute
+  '/metodo': typeof MetodoRoute
+  '/experimentos/': typeof ExperimentosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/hipoteses'
+  fullPaths:
+    | '/'
+    | '/aprendizados'
+    | '/experimentos'
+    | '/hipoteses'
+    | '/metodo'
+    | '/experimentos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/hipoteses'
-  id: '__root__' | '/' | '/hipoteses'
+  to: '/' | '/aprendizados' | '/hipoteses' | '/metodo' | '/experimentos'
+  id:
+    | '__root__'
+    | '/'
+    | '/aprendizados'
+    | '/experimentos'
+    | '/hipoteses'
+    | '/metodo'
+    | '/experimentos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AprendizadosRoute: typeof AprendizadosRoute
+  ExperimentosRoute: typeof ExperimentosRouteWithChildren
   HipotesesRoute: typeof HipotesesRoute
+  MetodoRoute: typeof MetodoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +109,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aprendizados': {
+      id: '/aprendizados'
+      path: '/aprendizados'
+      fullPath: '/aprendizados'
+      preLoaderRoute: typeof AprendizadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experimentos': {
+      id: '/experimentos'
+      path: '/experimentos'
+      fullPath: '/experimentos'
+      preLoaderRoute: typeof ExperimentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hipoteses': {
       id: '/hipoteses'
       path: '/hipoteses'
@@ -65,12 +130,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HipotesesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/metodo': {
+      id: '/metodo'
+      path: '/metodo'
+      fullPath: '/metodo'
+      preLoaderRoute: typeof MetodoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experimentos/': {
+      id: '/experimentos/'
+      path: '/'
+      fullPath: '/experimentos/'
+      preLoaderRoute: typeof ExperimentosIndexRouteImport
+      parentRoute: typeof ExperimentosRoute
+    }
   }
 }
 
+interface ExperimentosRouteChildren {
+  ExperimentosIndexRoute: typeof ExperimentosIndexRoute
+}
+
+const ExperimentosRouteChildren: ExperimentosRouteChildren = {
+  ExperimentosIndexRoute: ExperimentosIndexRoute,
+}
+
+const ExperimentosRouteWithChildren = ExperimentosRoute._addFileChildren(
+  ExperimentosRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AprendizadosRoute: AprendizadosRoute,
+  ExperimentosRoute: ExperimentosRouteWithChildren,
   HipotesesRoute: HipotesesRoute,
+  MetodoRoute: MetodoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -8,7 +8,7 @@ import { RouteError } from "@/components/growth/route-error";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/hipoteses")({
-  validateSearch: (s: Record<string, unknown>): { etapa?: string; status?: string; q?: string } => ({
+  validateSearch: (s: Record<string, unknown>): { etapa?: string | undefined; status?: string | undefined; q?: string | undefined } => ({
     ...(typeof s["etapa"] === "string" ? { etapa: s["etapa"] } : {}),
     ...(typeof s["status"] === "string" ? { status: s["status"] } : {}),
     ...(typeof s["q"] === "string" ? { q: s["q"] } : {}),
