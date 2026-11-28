@@ -96,6 +96,7 @@ function ExperimentDetails() {
     Promise.all([
       queryClient.invalidateQueries({ queryKey: ["experiments"] }),
       queryClient.invalidateQueries({ queryKey: ["experiments", id] }),
+      queryClient.invalidateQueries({ queryKey: ["experiment-metrics"] }),
     ]);
   const save = useMutation({
     mutationFn: (patch: Partial<Experiment>) => updateExperiment(id, patch),

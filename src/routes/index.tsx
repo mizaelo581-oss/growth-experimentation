@@ -114,7 +114,7 @@ function Dashboard() {
 
       <Panel className="mt-6 bg-graphite text-graphite-foreground border-graphite">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-serif text-xl">Últimos aprendizados</h2>
+          <h2 className="font-serif text-xl">Últimos resultados</h2>
           <Link to="/aprendizados" className="inline-flex items-center gap-1 text-sm text-highlight hover:underline">Ver todos <ArrowRight className="h-3.5 w-3.5" /></Link>
         </div>
         <div className="grid gap-4 md:grid-cols-2">

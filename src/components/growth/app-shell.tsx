@@ -6,7 +6,7 @@ const NAV = [
   { to: "/", label: "Painel", icon: LayoutDashboard },
   { to: "/hipoteses", label: "Biblioteca de hipóteses", icon: Library },
   { to: "/experimentos", label: "Experimentos", icon: FlaskConical },
-  { to: "/aprendizados", label: "Aprendizados", icon: Lightbulb },
+  { to: "/aprendizados", label: "Resultados", icon: Lightbulb },
   { to: "/metodo", label: "Método", icon: BookOpen },
 ] as const;
 
